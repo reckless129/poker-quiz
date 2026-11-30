@@ -1,0 +1,257 @@
+:root {
+  --bg: #0f1512;
+  --surface: #16201c;
+  --surface-2: #1c2823;
+  --line: #27352e;
+  --text: #f2efe6;
+  --muted: #93a49a;
+  --gold: #e8c36a;
+  --raise: #ff5a5f;
+  --call: #4f8ef7;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 50% -10%, rgba(70, 110, 90, 0.30), transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+h1 {
+  margin-top: 18px;
+  font-size: 44px;
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+h1 em { font-style: normal; color: var(--gold); }
+
+.lead {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cards { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+
+.test-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(34, 48, 41, 0.96), rgba(20, 29, 25, 0.96));
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.test-card:active { transform: scale(0.99); border-color: rgba(232, 195, 106, 0.45); }
+
+.test-card .tc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.test-card h2 { margin-top: 8px; font-size: 24px; font-weight: 800; }
+.test-card p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.test-card .go { margin-top: 16px; font-size: 14px; color: var(--gold); font-weight: 700; }
+
+.foot {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: #6f8176;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------ 答题 */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.back {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.counter { font-size: 12px; color: var(--muted); min-width: 42px; text-align: right; }
+
+.q-wrap { margin-top: 34px; }
+
+.q-index { color: var(--gold); font-size: 13px; letter-spacing: 0.16em; font-weight: 700; }
+
+.q-text {
+  margin-top: 10px;
+  font-size: 28px;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.options { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.45;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.option:active { transform: scale(0.995); border-color: var(--gold); background: var(--surface-2); }
+
+.option b {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------ 结果 */
+.result {
+  margin-top: 30px;
+  padding: 28px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(232, 195, 106, 0.32);
+  background: linear-gradient(160deg, rgba(40, 58, 49, 0.98), rgba(20, 29, 25, 0.98));
+}
+
+.result .code { color: var(--gold); font-size: 14px; letter-spacing: 0.18em; font-weight: 800; }
+.result .name { margin-top: 6px; font-size: 46px; font-weight: 900; line-height: 1.1; }
+.result .tagline { margin-top: 12px; font-size: 17px; color: #c3d2c8; line-height: 1.55; }
+
+.traits { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.traits div { font-size: 15px; color: var(--muted); }
+.traits div::before { content: "·"; color: var(--gold); margin-right: 9px; font-weight: 900; }
+
+.sect { margin-top: 16px; font-size: 15px; line-height: 1.55; color: #a9bbb0; }
+.sect b {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin-bottom: 3px;
+}
+
+.actions { margin-top: 22px; display: flex; gap: 12px; }
+
+.btn {
+  flex: 1;
+  padding: 15px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.btn.primary { background: var(--gold); color: #141a16; }
+.btn.ghost { border: 1px solid var(--line); color: var(--text); }
+.btn:active { opacity: 0.86; }
+
+.share-hint { margin-top: 14px; text-align: center; color: #6f8176; font-size: 12px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 26, 22, 0.94);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.toast.show { opacity: 1; }
+
+@media (max-width: 380px) {
+  h1 { font-size: 36px; }
+  .q-text { font-size: 24px; }
+  .result .name { font-size: 38px; }
+}

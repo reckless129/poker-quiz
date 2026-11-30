@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1512">
+  <title>德扑测试 · 段位测评 / 牌桌人格</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="eyebrow">8 道题 · 3 分钟</div>
+    <h1>你在牌桌上<br><em>到底是什么人</em></h1>
+    <p class="lead">两个测试，一套看水平，一套看风格。没有正确答案，只有你的第一反应。</p>
+
+    <div class="cards">
+      <button type="button" class="test-card" data-test="level">
+        <div class="tc-top"><span>TEST 01</span><span>8 题 · 3 分钟</span></div>
+        <h2>德扑段位测评</h2>
+        <p>翻前范围、底池赔率、位置意识、资金管理，测出你在 6 个段位里的真实位置。</p>
+        <div class="go">开始测段位 →</div>
+      </button>
+
+      <button type="button" class="test-card" data-test="style">
+        <div class="tc-top"><span>TEST 02</span><span>8 题 · 30 秒</span></div>
+        <h2>牌桌人格测试</h2>
+        <p>三个字母，八种牌风。测完你会知道自己是手术刀、火箭，还是跟注站。</p>
+        <div class="go">开始测人格 →</div>
+      </button>
+    </div>
+
+    <footer class="foot">
+      <p>结果仅供娱乐与策略学习参考，不构成任何建议。</p>
+      <p>请勿在对局中使用。</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
