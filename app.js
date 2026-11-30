@@ -9,8 +9,10 @@
   var toastEl = document.getElementById('toast');
 
   var params = new URLSearchParams(window.location.search);
-  var testId = params.get('t') === 'style' ? 'style' : 'level';
-  var test = DATA[testId];
+  var forced = window.__QUIZ_TEST__ || '';                 // 离线单文件时注入
+  var paramT = params.get('t');
+  var testId = forced || (paramT === 'level' || paramT === 'style' ? paramT : '');
+  var test = testId ? DATA[testId] : null;
 
   var answers = [];
   var step = 0;
@@ -31,6 +33,57 @@
   }
 
   function go(url) { window.location.href = url; }
+
+  // ------------------------------------------------------------ 首页
+  function renderHome() {
+    test = null;
+    testId = '';
+    document.title = '德扑测试 · 段位测评 / 牌桌鱼种';
+    app.innerHTML = [
+      '<div class="eyebrow">8 道题 · 3 分钟</div>',
+      '<h1>你在牌桌上<br><em>到底是什么人</em></h1>',
+      '<p class="lead">两个测试，一套看水平，一套看风格。没有正确答案，只有你的第一反应。</p>',
+      '<div class="cards">',
+      '<button type="button" class="test-card" data-test="level">',
+      '<div class="tc-top"><span>TEST 01</span><span>8 题 · 3 分钟</span></div>',
+      '<h2>德扑段位测评</h2>',
+      '<p>翻前范围、底池赔率、位置意识、资金管理，测出你在 6 个段位里的真实位置。</p>',
+      '<div class="go">开始测段位 →</div>',
+      '</button>',
+      '<button type="button" class="test-card" data-test="style">',
+      '<div class="tc-top"><span>TEST 02</span><span>8 题 · 30 秒</span></div>',
+      '<h2>牌桌鱼种测试</h2>',
+      '<p>三个字母，八种鱼。测完你会知道自己是虎鲸、鲨鱼，还是大肥鱼。</p>',
+      '<div class="go">开始测鱼种 →</div>',
+      '</button>',
+      '</div>',
+      '<footer class="foot"><p>结果仅供娱乐与策略学习参考，不构成任何建议。</p><p>请勿在对局中使用。</p></footer>'
+    ].join('');
+
+    var entries = app.querySelectorAll('[data-test]');
+    for (var i = 0; i < entries.length; i++) {
+      entries[i].addEventListener('click', function () {
+        startTest(this.getAttribute('data-test'));
+      });
+    }
+    if (!forced && window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function startTest(id) {
+    if (!DATA || !DATA[id]) return;
+    testId = id;
+    test = DATA[id];
+    answers = [];
+    step = 0;
+    if (!forced && window.history && history.replaceState) {
+      history.replaceState(null, '', '?t=' + id);
+    }
+    renderIntro();
+    window.scrollTo(0, 0);
+  }
 
   // ------------------------------------------------------------ 封面
   function renderIntro() {
@@ -84,7 +137,7 @@
     ].join('');
 
     document.getElementById('back').addEventListener('click', function () {
-      if (step === 0) { go('./index.html'); return; }
+      if (step === 0) { if (forced) { renderIntro(); } else { renderHome(); } return; }
       step -= 1;
       renderQuestion();
     });
@@ -300,26 +353,24 @@
 
   // ------------------------------------------------------------ 路由
   function boot() {
-    if (!DATA || !DATA[testId]) {
-      go('./index.html');
+    if (!DATA || !app) return;
+
+    if (forced && DATA[forced]) {
+      startTest(forced);
       return;
     }
-    // 首页的两个入口
-    var entries = document.querySelectorAll('[data-test]');
-    for (var i = 0; i < entries.length; i++) {
-      entries[i].addEventListener('click', function () {
-        go('./test.html?t=' + this.getAttribute('data-test'));
-      });
+
+    if (testId && params.get('demo') === '1') {
+      test = DATA[testId];
+      answers = testId === 'level' ? [1, 1, 0, 0, 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0, 0, 0];
+      step = test.questions.length;
+      finish();
+      return;
     }
-    if (document.getElementById('app')) {
-      if (params.get('demo') === '1') {
-        answers = testId === 'level' ? [1, 1, 0, 0, 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0, 0, 0];
-        step = test.questions.length;
-        finish();
-      } else {
-        renderIntro();
-      }
-    }
+
+    if (testId) { startTest(testId); return; }
+
+    renderHome();
   }
 
   if (document.readyState === 'loading') {
